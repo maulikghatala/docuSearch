@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package docusearch.v1;
+
+service DocuSearchService {
+  // Ingest a document into the system.
+  rpc UploadDocument(UploadDocumentRequest) returns (UploadDocumentResponse);
+
+  // Query documents and retrieve relevant chunks and optional synthesized answer.
+  rpc Query(QueryRequest) returns (QueryResponse);
+}
+
+message UploadDocumentRequest {
+  string document_id = 1;
+  string filename = 2;
+  bytes content = 3;
+}
+
+message UploadDocumentResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message QueryRequest {
+  string query = 1;
+  int32 top_k = 2;
+}
+
+message DocumentChunk {
+  string document_id = 1;
+  string chunk_id = 2;
+  string text = 3;
+  double score = 4;
+}
+
+message QueryResponse {
+  repeated DocumentChunk chunks = 1;
+  string synthesized_answer = 2;
+}
+
+
