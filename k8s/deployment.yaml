@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docusearch
+  labels:
+    app: docusearch
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: docusearch
+  template:
+    metadata:
+      labels:
+        app: docusearch
+    spec:
+      containers:
+        - name: docusearch
+          image: docusearch:latest # In the MS project this was pushed to ECR for EKS.
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 50051
+          readinessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+
+

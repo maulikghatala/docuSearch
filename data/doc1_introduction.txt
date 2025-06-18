@@ -1,0 +1,5 @@
+DocuSearch is a lightweight C++ and gRPC based document search engine.
+It was designed as part of a graduate-level project to explore scalable RAG-style systems.
+The core idea is to ingest documents, chunk them, and then query for relevant passages.
+
+

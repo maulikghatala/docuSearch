@@ -1,0 +1,5 @@
+Retrieval-augmented generation (RAG) combines information retrieval with generative models.
+In DocuSearch, RAG is approximated by retrieving the most relevant chunks for a query.
+The synthesized answer is created by composing text from the highest scoring chunk.
+
+

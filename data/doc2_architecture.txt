@@ -1,0 +1,5 @@
+The architecture of DocuSearch follows a cloud-native microservice pattern.
+The core search service is stateless and exposes a gRPC API for document upload and query.
+In Kubernetes, multiple replicas are deployed behind a load balancer, allowing horizontal scaling.
+
+

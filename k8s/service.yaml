@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: docusearch
+  labels:
+    app: docusearch
+spec:
+  type: LoadBalancer
+  selector:
+    app: docusearch
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: 50051
+
+
